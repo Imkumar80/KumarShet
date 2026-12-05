@@ -7,7 +7,8 @@
       name="description"
       content="Weekly writing by Kumar about AI, software, experiments, and lessons learned while building."
     />
-    <meta name="theme-color" content="#0b0e13" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
     <title>Writing — Kumar</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="site.js" defer></script>
@@ -23,7 +24,6 @@
         <nav class="nav-links" aria-label="Main navigation">
           <a href="index.html#about">About</a>
           <a href="index.html#experience">Experience</a>
-          <a href="index.html#connect">Connect</a>
           <a href="index.html#art">Art</a>
           <a href="projects.html">Projects</a>
           <a href="writing.html" aria-current="page">Writing</a>
@@ -42,33 +42,41 @@
 
       <section class="posts writing-page">
         <div class="container">
-          <div class="section-header">
-            <div>
-              <p class="section-kicker">The journal</p>
-              <h2>All notes</h2>
-            </div>
-            <span class="post-count" id="post-count" aria-live="polite"></span>
-          </div>
+          <div class="work-index writing-index" aria-label="Writing index">
+            <aside class="work-sidebar">
+              <div class="work-summary">
+                <span class="work-summary-count" id="post-count" aria-live="polite">0</span>
+                <p>Notes and articles on AI systems, language models and building in public.</p>
+              </div>
+              <div class="work-filter-group">
+                <p class="work-filter-label">Category</p>
+                <div class="writing-category-list" id="category-filters" aria-label="Filter posts by category"></div>
+              </div>
+            </aside>
 
-          <div class="post-tools">
-            <label>
-              <span class="section-kicker">Search posts</span>
-              <input
-                class="search-input"
-                id="post-search"
-                type="search"
-                placeholder="Try a title, topic, or tag…"
-                autocomplete="off"
-              />
-            </label>
-            <div>
-              <p class="section-kicker">Browse by category</p>
-              <div class="filter-list" id="category-filters" aria-label="Filter posts by category"></div>
+            <div class="work-main">
+              <div class="writing-toolbar">
+                <div class="writing-columns" aria-hidden="true">
+                  <span>#</span>
+                  <span>Article</span>
+                  <span>Topic</span>
+                  <span>Tags</span>
+                  <span>Date</span>
+                </div>
+                <label class="work-search">
+                  <span class="sr-only">Search posts</span>
+                  <input
+                    id="post-search"
+                    type="search"
+                    placeholder="search posts"
+                    autocomplete="off"
+                  />
+                </label>
+              </div>
+              <div class="writing-list" id="post-grid" aria-live="polite">
+                <p class="status-message">Loading posts…</p>
+              </div>
             </div>
-          </div>
-
-          <div class="post-grid" id="post-grid" aria-live="polite">
-            <p class="status-message">Loading posts…</p>
           </div>
         </div>
       </section>
